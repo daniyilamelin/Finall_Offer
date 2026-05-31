@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Додати замовлення</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+
+    min-height:100vh;
+
+    background:linear-gradient(160deg,#f5f500 0%,#c8cc00 100%);
+
+    padding:40px;
+
+    color:#1a1a00;
+}
+
+/* ---------- TITLE ---------- */
+
+h1{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#4a4a00;
+    margin-bottom:30px;
+}
+
+/* ---------- FORM BOX ---------- */
+
+.add-box{
+    width:100%;
+    max-width:650px;
+
+    background:rgba(0,0,0,.08);
+
+    backdrop-filter:blur(6px);
+
+    border-radius:18px;
+
+    padding:28px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+
+    margin-bottom:28px;
+}
+
+/* ---------- FORM ---------- */
+
+.add-form{
+    display:flex;
+    flex-direction:column;
+
+    gap:18px;
+}
+
+.add-form label{
+    font-size:.92rem;
+    font-weight:600;
+}
+
+.add-form input,
+.add-form select{
+    width:100%;
+
+    padding:12px 14px;
+
+    border:none;
+    outline:none;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.65);
+
+    font-size:.95rem;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.buttons{
+    display:flex;
+    gap:12px;
+
+    margin-top:6px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:10px 18px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#1a1a00;
+    color:#f5f500;
+
+    text-decoration:none;
+
+    font-size:.9rem;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.15s;
+}
+
+.btn:hover{
+    opacity:.86;
+}
+
+/* ---------- ORDER CARD ---------- */
+
+.order-card{
+    width:100%;
+    max-width:650px;
+
+    background:rgba(0,0,0,.08);
+
+    border-radius:14px;
+
+    padding:22px 24px;
+
+    backdrop-filter:blur(5px);
+
+    box-shadow:0 6px 18px rgba(0,0,0,.12);
+}
+
+.order-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:14px;
+
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.order-id{
+    font-size:1rem;
+    font-weight:700;
+}
+
+.order-status{
+    padding:5px 14px;
+
+    border-radius:20px;
+
+    font-size:.75rem;
+    font-weight:700;
+}
+
+.status-transit{
+    background:#1a1a00;
+    color:#f5f500;
+}
+
+.status-pending{
+    background:rgba(0,0,0,.12);
+    color:#1a1a00;
+}
+
+.status-done{
+    background:#1a4a00;
+    color:#a8f500;
+}
+
+.status-default{
+    background:rgba(0,0,0,.08);
+    color:#4a4a00;
+}
+
+.order-divider{
+    height:1px;
+    background:rgba(0,0,0,.12);
+
+    margin-bottom:16px;
+}
+
+.order-fields{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+}
+
+.order-field{
+    display:flex;
+    flex-direction:column;
+}
+
+.order-field.full{
+    grid-column:1 / -1;
+}
+
+.order-field label{
+    font-size:.72rem;
+
+    color:#5a5a00;
+
+    margin-bottom:4px;
+
+    text-transform:uppercase;
+
+    letter-spacing:.04em;
+}
+
+.order-field span{
+    font-size:.95rem;
+    font-weight:600;
+}
+
+.success-message{
+    margin-top:18px;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    background:rgba(20,120,20,.14);
+
+    color:#154400;
+
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Додати замовлення</h1>
+
+<p class="subtitle">
+    Створіть нове замовлення та одразу перегляньте його
+</p>
+
+<!-- ---------- FORM ---------- -->
+
+<div class="add-box">
+
+    <form action="{{ url_for('add_offer') }}" method="POST" class="add-form">
+
+        <div>
+            <label for="date">Дата</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+
+        <div>
+            <label for="owner_id">ID замовника</label>
+            <input type="number" id="owner_id" name="owner_id" required>
+        </div>
+
+        <div>
+            <label for="addres">Адреса</label>
+            <input type="text" id="addres" name="addres" required>
+        </div>
+
+        <div>
+            <label for="statuss">Статус</label>
+
+            <select id="statuss" name="statuss">
+
+                <option value="в опрацюванні">
+                    в опрацюванні
+                </option>
+
+                <option value="прийнято">
+                    прийнято
+                </option>
+
+                <option value="відправлено">
+                    відправлено
+                </option>
+
+            </select>
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit" class="btn">
+                Додати замовлення
+            </button>
+
+            <a href="{{ url_for('browse') }}" class="btn">
+                До замовлень
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ---------- RESULT ---------- -->
+
+{% if offer %}
+
+<div class="order-card">
+
+    <div class="order-header">
+
+        <span class="order-id">
+            Замовлення успішно створене
+        </span>
+
+        <span class="order-status
+            {% if offer[4] == 'в опрацюванні' %}status-transit
+            {% elif offer[4] == 'прийнято' %}status-pending
+            {% elif offer[4] == 'відправлено' %}status-done
+            {% else %}status-default{% endif %}">
+            {{ offer[4] }}
+        </span>
+
+    </div>
+
+    <div class="order-divider"></div>
+
+    <div class="order-fields">
+
+        <div class="order-field">
+            <label>ID замовлення</label>
+            <span>{{ offer[0] }}</span>
+        </div>
+
+        <div class="order-field">
+            <label>Дата</label>
+            <span>{{ offer[1] }}</span>
+        </div>
+
+        <div class="order-field">
+            <label>ID замовника</label>
+            <span>{{ offer[2] }}</span>
+        </div>
+
+        <div class="order-field full">
+            <label>Адреса доставки</label>
+            <span>{{ offer[3] }}</span>
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+</body>
+</html>

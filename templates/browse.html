@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #f5f500 0%, #c8cc00 100%);
+    color: #1a1a00;
+    padding: 40px;
+  }
+ 
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a00;
+  }
+ 
+  .subtitle {
+    font-size: 0.9rem;
+    color: #4a4a00;
+    margin-bottom: 32px;
+  }
+ 
+  .btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity .15s, transform .1s;
+  }
+ 
+  .btn:active { transform: scale(.98); }
+  .btn:hover { opacity: .88; }
+ 
+  .btn-dark {
+    background: #1a1a00;
+    color: #f5f500;
+  }
+ 
+  .btn-outline {
+    background: transparent;
+    border: 2px solid #1a1a00;
+    color: #1a1a00;
+  }
+ 
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+ 
+  .stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+ 
+  .stat-box {
+    background: rgba(0,0,0,.08);
+    border-radius: 10px;
+    padding: 16px 24px;
+    min-width: 130px;
+  }
+ 
+  .stat-box .num {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #1a1a00;
+  }
+ 
+  .stat-box .label {
+    font-size: 0.78rem;
+    color: #4a4a00;
+    margin-top: 2px;
+  }
+ 
+  footer {
+    position: fixed;
+    bottom: 20px;
+    left: 40px;
+    font-size: 0.75rem;
+    color: rgba(26,26,0,.4);
+  }
+ 
+  /* --- Order cards --- */
+  .orders-list {
+    margin-top: 40px;
+  }
+ 
+  .order-card {
+    background: rgba(0,0,0,.08);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+ 
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+ 
+  .order-id {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a00;
+  }
+ 
+  /* базові стилі бейджа — БЕЗ кольору, колір задають класи нижче */
+  .order-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+ 
+  .status-transit  { background: #1a1a00;          color: #f5f500; }
+  .status-pending  { background: rgba(0,0,0,.12);   color: #1a1a00; }
+  .status-done     { background: #1a4a00;           color: #a8f500; }
+  .status-default  { background: rgba(0,0,0,.08);   color: #4a4a00; }
+ 
+  .order-divider {
+    height: 1px;
+    background: rgba(0,0,0,.12);
+    margin-bottom: 14px;
+  }
+ 
+  .order-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+ 
+  .order-field label {
+    font-size: 0.72rem;
+    color: #5a5a00;
+    display: block;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+ 
+  .order-field span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a00;
+  }
+ 
+  .order-field.full { grid-column: 1 / -1; }
+ 
+  .empty-msg {
+    font-size: 0.95rem;
+    color: #4a4a00;
+    margin-top: 40px;
+  }
+  .orders-list {
+  margin-top: 32px;
+}
+</style>
+<a href="{{ url_for('index') }}" class="btn btn-dark">Повернутися до меню</a>
+<a href="{{ url_for('work_with_one') }}" class="btn btn-dark">Деталі замовлення</a>
+<a href="{{ url_for('delete_offer') }}" class="btn btn-dark">Видалити замовлення</a>
+<div class="orders-list">
+{% if data %}
+  {% for d in data %}
+  <div class="order-card">
+    <div class="order-header">
+      <span class="order-id">ID замовлення: {{ d[0] }}</span>
+      <span class="order-status 
+        {% if d[4] == 'в опрацюванні' %}status-transit
+        {% elif d[4] == 'прийнято' %}status-pending
+        {% elif d[4] == 'відправлено' %}status-done
+        {% else %}status-default{% endif %}">
+        {{ d[4] }}
+</span>
+    </div>
+    <div class="order-divider"></div>
+    <div class="order-fields">
+      <div class="order-field">
+        <label>Дата</label>
+        <span>{{ d[1].strftime('%d/%m/%Y') }}</span>
+      </div>
+      <div class="order-field">
+
+      </div>
+      <div class="order-field full">
+
+      </div>
+    </div>
+  </div>
+
+  {% endfor %}
+{% else %}
+  <p>Замовлень немає.</p>
+{% endif %}
+</div>

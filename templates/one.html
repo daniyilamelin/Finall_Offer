@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #f5f500 0%, #c8cc00 100%);
+    color: #1a1a00;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  /* ---------- FORM ---------- */
+
+  .form-container {
+    margin-top: 30px;
+    margin-bottom: 35px;
+  }
+
+  .task-form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .task-form label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .task-form input {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    min-width: 140px;
+  }
+
+  .task-form button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #1a1a00;
+    color: #f5f500;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s;
+  }
+
+  .task-form button:hover {
+    opacity: .85;
+  }
+
+  /* ---------- ORDER CARD ---------- */
+
+.orders-list {
+    margin-top: 20px;
+}
+
+  .order-card {
+    background: rgba(0,0,0,.08);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  }
+
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .order-id {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .order-status {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .status-transit {
+    background: #1a1a00;
+    color: #f5f500;
+  }
+
+  .status-pending {
+    background: rgba(0,0,0,.12);
+    color: #1a1a00;
+  }
+
+  .status-done {
+    background: #1a4a00;
+    color: #a8f500;
+  }
+
+  .status-default {
+    background: rgba(0,0,0,.08);
+    color: #4a4a00;
+  }
+
+  .order-divider {
+    height: 1px;
+    background: rgba(0,0,0,.12);
+    margin-bottom: 16px;
+  }
+
+  .order-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .order-field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .order-field.full {
+    grid-column: 1 / -1;
+  }
+
+  .order-field label {
+    font-size: 0.72rem;
+    color: #5a5a00;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+
+  .order-field span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1a1a00;
+  }
+
+.task-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #1a1a00;
+    color: #f5f500;
+
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+    transition: .15s;
+}
+
+.task-btn:hover {
+    opacity: .85;
+}
+
+/* ---------- SEARCH BOX ---------- */
+
+.search-box{
+    width:100%;
+
+    background:rgba(0,0,0,.08);
+
+    backdrop-filter:blur(6px);
+
+    border-radius:18px;
+
+    padding:28px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+
+    margin-top:30px;
+}
+
+/* ---------- FORM ---------- */
+
+.task-form{
+    display:flex;
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:16px;
+}
+
+.task-form label{
+    font-size:.95rem;
+    font-weight:600;
+    color:#1a1a00;
+}
+
+.task-form input{
+    width:100%;
+    padding:12px 14px;
+
+    border:none;
+    outline:none;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.65);
+
+    font-size:.95rem;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.task-buttons{
+    display:flex;
+    gap:12px;
+
+    margin-top:6px;
+}
+
+.task-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:10px 18px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#1a1a00;
+    color:#f5f500;
+
+    text-decoration:none;
+
+    font-size:.9rem;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.15s;
+}
+
+.task-btn:hover{
+    opacity:.86;
+}
+
+.search-box,
+.orders-list{
+    width:100%;
+    max-width:650px;
+}
+.order-actions{
+    margin-top:16px;
+}
+
+.hidden-form{
+    display:none;
+
+    margin-top:16px;
+    padding:16px;
+
+    background:rgba(0,0,0,.08);
+    border-radius:12px;
+
+    backdrop-filter:blur(6px);
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.hidden-form label{
+    font-size:0.8rem;
+    font-weight:600;
+    color:#1a1a00;
+}
+
+.hidden-form input{
+    width:100%;
+    padding:10px 12px;
+
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+.edit-form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.form-group label{
+    font-size:0.8rem;
+    font-weight:600;
+    color:#1a1a00;
+    opacity:0.8;
+}
+
+.form-group input{
+    padding:10px 12px;
+
+    border:none;
+    border-radius:8px;
+
+    outline:none;
+
+    background:rgba(255,255,255,.7);
+    font-size:0.95rem;
+}
+
+/* кнопка окремо виділена */
+.save-btn{
+    margin-top:10px;
+
+    background:#1a4a00;
+    color:#a8f500;
+
+    font-weight:700;
+}
+        .message {
+            margin-top: 15px;
+            color: #000000;
+        }
+.order-actions-panel{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+
+    margin-top:26px; /* кнопки нижче */
+}
+
+.clothes-list{
+    margin-top:20px;
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.clothe-item{
+    background:rgba(255,255,255,.35);
+
+    padding:14px;
+    border-radius:10px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:10px;
+}
+
+.clothe-actions{
+    display:flex;
+    gap:8px;
+}
+
+.small-btn{
+    padding:8px 12px;
+
+    border:none;
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:.82rem;
+    font-weight:600;
+}
+
+.edit-btn{
+    background:#1a1a00;
+    color:#f5f500;
+}
+
+.delete-btn{
+    background:#7a0000;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Деталі замовлення</h1>
+
+<div class="form-container">
+
+<div class="search-box">
+
+    <form action="{{ url_for('work_with_one') }}" method="POST" class="task-form">
+
+        <label for="ID">Введіть ID замовлення:</label>
+
+        <input type="number" id="ID" name="ID" required>
+
+        <div class="task-buttons">
+
+            <button type="submit" class="task-btn">
+                Знайти
+            </button>
+
+            <a href="{{ url_for('browse') }}" class="task-btn">
+                Повернутися до замовлень
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+    
+
+</div>
+
+{% if offer %}
+
+<div class="orders-list">
+
+    <div class="order-card">
+
+        <div class="order-header">
+
+            <span class="order-id">
+                ID замовлення: {{ offer[0] }}
+            </span>
+
+            <span class="order-status
+                {% if offer[4] == 'в опрацюванні' %}status-transit
+                {% elif offer[4] == 'прийнято' %}status-pending
+                {% elif offer[4] == 'відправлено' %}status-done
+                {% else %}status-default{% endif %}">
+                {{ offer[4] }}
+            </span>
+
+        </div>
+
+        <div class="order-divider"></div>
+
+        <div class="order-fields">
+
+            <div class="order-field">
+                <label>Дата</label>
+                <span>{{ offer[1] }}</span>
+            </div>
+
+            <div class="order-field">
+                <label>ID замовника</label>
+                <span>{{ offer[2] }}</span>
+            </div>
+
+            <div class="order-field full">
+                <label>Адреса доставки</label>
+                <span>{{ offer[3] }}</span>
+            </div>
+
+        </div>
+        <!-- ACTION BUTTON -->
+<!-- ACTION BUTTONS PANEL -->
+<!-- ACTION BUTTONS PANEL -->
+<div class="order-actions-panel">
+
+    <!-- EDIT OFFER -->
+    <button class="task-btn"
+            onclick="toggleForm('edit-{{ offer[0] }}')">
+        Редагувати замовлення
+    </button>
+
+    <!-- ADD CLOTHE -->
+    <button class="task-btn"
+            onclick="toggleForm('add-clothe-{{ offer[0] }}')">
+        Додати товар
+    </button>
+
+    <!-- SHOW CLOTHES -->
+    <form method="POST">
+
+        <input type="hidden" name="show_clothes">
+        <input type="hidden" name="ID" value="{{ offer[0] }}">
+
+        <button class="task-btn">
+            Показати товари
+        </button>
+
+    </form>
+
+</div>
+{% endif %}
+
+</div>
+
+{% if message %}
+<p class="message">{{ message }}</p>
+{% endif %}
+
+<!-- ================= EDIT OFFER FORM ================= -->
+<div id="edit-{{ offer[0] }}" class="hidden-form" style="display:none;">
+    <form method="POST" class="edit-form">
+
+        <input type="hidden" name="edit_offer">
+        <input type="hidden" name="ID" value="{{ offer[0] }}">
+
+        <div class="form-group">
+            <label>Дата</label>
+            <input type="date" name="date" value="{{ offer[1] }}">
+        </div>
+
+        <div class="form-group">
+            <label>ID замовника</label>
+            <input type="number" name="owner_id" value="{{ offer[2] }}">
+        </div>
+
+        <div class="form-group">
+            <label>Адреса</label>
+            <input type="text" name="addres" value="{{ offer[3] }}">
+        </div>
+
+        <div class="form-group">
+            <label>Статус</label>
+            <input type="text" name="statuss" value="{{ offer[4] }}">
+        </div>
+
+        <button class="task-btn save-btn" type="submit">
+            Зберегти зміни
+        </button>
+    </form>
+</div>
+
+
+<!-- ================= ADD CLOTHE ================= -->
+<div id="add-clothe-{{ offer[0] }}" class="hidden-form" style="display:none;">
+    <form method="POST" class="edit-form">
+
+        <input type="hidden" name="add_clothe">
+        <input type="hidden" name="ID" value="{{ offer[0] }}">
+
+        <div class="form-group">
+            <label>Назва товару</label>
+            <input type="text" name="title" placeholder="Наприклад: футболка">
+        </div>
+
+        <button class="task-btn save-btn" type="submit">
+            Додати товар
+        </button>
+    </form>
+</div>
+
+{% if clothes %}
+
+<div class="clothes-list">
+
+    {% for c in clothes %}
+
+    <div class="clothe-item">
+
+        <span>
+            {{ c[2] }}
+        </span>
+
+        <div class="clothe-actions">
+
+            <!-- EDIT CLOTHE -->
+            <button class="small-btn edit-btn"
+                    onclick="toggleForm('edit-clothe-{{ c[0] }}')">
+                Змінити
+            </button>
+
+            <!-- DELETE CLOTHE -->
+            <form method="POST">
+
+                <input type="hidden" name="delete_task">
+                <input type="hidden" name="ID" value="{{ c[0] }}">
+
+                <button class="small-btn delete-btn">
+                    Видалити
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- EDIT CLOTHE FORM -->
+    <div id="edit-clothe-{{ c[0] }}"
+         class="hidden-form"
+         style="display:none;">
+
+        <form method="POST" class="edit-form">
+
+            <input type="hidden" name="edit_clothe">
+
+            <input type="hidden"
+                   name="clothe_id"
+                   value="{{ c[0] }}">
+
+            <input type="hidden"
+                   name="ID"
+                   value="{{ offer[0] }}">
+
+            <div class="form-group">
+
+                <label>Нова назва товару</label>
+
+                <input type="text"
+                       name="title"
+                       value="{{ c[2] }}">
+
+            </div>
+
+            <button class="task-btn save-btn">
+                Зберегти товар
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+</body>
+</html>
+<script>
+function toggleForm(id){
+    const el = document.getElementById(id);
+
+    if (el.style.display === "block"){
+        el.style.display = "none";
+    } else {
+        el.style.display = "block";
+    }
+}
+</script>

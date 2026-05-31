@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Order</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    min-height:100vh;
+
+    background:linear-gradient(160deg,#f5f500 0%,#c8cc00 100%);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+    color:#1a1a00;
+}
+
+/* ---------- CARD ---------- */
+
+.delete-card{
+    width:100%;
+    max-width:520px;
+
+    background:rgba(0,0,0,.08);
+
+    backdrop-filter:blur(6px);
+
+    border-radius:18px;
+
+    padding:34px 32px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+
+/* ---------- TITLE ---------- */
+
+.delete-title{
+    font-size:2rem;
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+.delete-subtitle{
+    color:#4a4a00;
+    font-size:.92rem;
+
+    margin-bottom:30px;
+}
+
+/* ---------- FORM ---------- */
+
+.delete-form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.delete-form label{
+    font-size:.9rem;
+    font-weight:600;
+}
+
+.delete-form input{
+    width:100%;
+
+    padding:13px 14px;
+
+    border:none;
+    outline:none;
+
+    border-radius:10px;
+
+    background:rgba(255,255,255,.6);
+
+    font-size:1rem;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.buttons{
+    display:flex;
+    gap:12px;
+    margin-top:10px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:11px 18px;
+
+    border:none;
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-size:.92rem;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.15s;
+}
+
+.btn:hover{
+    opacity:.86;
+}
+
+.btn-dark{
+    background:#1a1a00;
+    color:#f5f500;
+}
+
+.btn-outline{
+    background:transparent;
+    border:2px solid #1a1a00;
+    color:#1a1a00;
+}
+
+        .message {
+            margin-top: 15px;
+            color: #000000;
+        }
+
+</style>
+</head>
+
+<body>
+
+<div class="delete-card">
+
+    <h1 class="delete-title">
+        Видалення замовлення
+    </h1>
+
+    <p class="delete-subtitle">
+        Введіть ID замовлення для його видалення
+    </p>
+
+    <form action="{{ url_for('delete_offer') }}" method="POST" class="delete-form">
+
+        <div>
+            <label for="ID">ID замовлення</label>
+        </div>
+
+        <input
+            type="number"
+            id="ID"
+            name="ID"
+
+            required
+        >
+
+        <div class="buttons">
+
+            <button type="submit" class="btn btn-dark">
+                Видалити
+            </button>
+
+            <a href="{{ url_for('browse') }}" class="btn btn-outline">
+                Назад
+            </a>
+
+        </div>
+
+    </form>
+
+
+{% if message %}
+    <p class="message">{{ message }}</p>
+{% endif %}
+
+
+</div>
+
+</body>
+</html>
